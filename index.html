@@ -1,133 +1,194 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; script-src-attr 'none'">
-  <meta name="theme-color" content="#f4f3ee">
-  <title>Ariel López | SAP ABAP</title>
-  <meta name="description" content="Soy Ariel López, consultor SAP ABAP y analista de sistemas en Buenos Aires. Desarrollo de reportes, formularios, soluciones SAP y proyectos propios.">
-  <meta property="og:title" content="Ariel López | SAP ABAP">
-  <meta property="og:description" content="Consultoría SAP ABAP, análisis de sistemas y desarrollo. Buenos Aires, Argentina.">
+  <title>Ariel López, desarrollador SAP ABAP y backend</title>
+  <meta name="description" content="Ariel López, desarrollador SAP ABAP en Buenos Aires. Reportes, formularios y soporte para ventas y materiales, más proyectos propios en JavaScript y Python.">
+  <meta name="theme-color" content="#efefec">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://enriqueariellopez.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
-  <meta property="og:image" content="https://enriqueariellopez.github.io/assets/social.svg">
+  <meta property="og:url" content="https://enriqueariellopez.github.io/">
+  <meta property="og:title" content="Ariel López, desarrollador SAP ABAP y backend">
+  <meta property="og:description" content="Trabajé más de tres años con SAP ABAP y también hago mis propias apps. Mirá mis proyectos.">
+  <meta property="og:image" content="https://enriqueariellopez.github.io/assets/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/display.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="vendor/lenis-1.3.26.css">
-  <link rel="stylesheet" href="portfolio.css?v=8">
-  <script src="vendor/lenis-1.3.26.min.js" defer></script>
-  <script src="app.js?v=6" defer></script>
+  <link rel="preload" href="assets/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/site.js"></script>
 </head>
-<body id="inicio">
-  <div class="reading-progress" aria-hidden="true"></div>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <header class="header">
-    <a class="brand" href="#inicio" aria-label="Ariel López, inicio">al<span>.</span><small>ARIEL LÓPEZ<br>PORTAFOLIO / 2026</small></a>
-    <nav class="desktop-nav" aria-label="Secciones"><a href="#trabajo">Proyectos <sup>03</sup></a><a href="#perfil">Perfil</a><a href="#recorrido">Experiencia</a></nav>
-    <a class="header-contact" href="#contacto">Nos contactamos ↗</a>
-    <button class="motion-toggle" aria-pressed="false" aria-label="Reducir movimiento" title="Reducir movimiento"><span class="motion-label">Pausar efectos</span><span class="motion-symbol" aria-hidden="true">◉</span></button>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="menu"><span class="menu-label">Menú</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="top">
+    <a class="name" href="#inicio">Ariel López</a>
+    <nav aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#ia">IA</a><a href="#conocimientos">Conocimientos</a>
+    </nav>
+    <button id="sonido" type="button" aria-pressed="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>Sonido</span></button>
+    <a class="btn" href="#contacto">Contacto</a>
+    <button id="abrir-menu" type="button" aria-haspopup="dialog">Menú</button>
   </header>
-  <nav id="menu" class="menu" aria-label="Navegación principal" hidden inert data-lenis-prevent>
-    <div class="menu-top"><span class="eyebrow">ARIEL LÓPEZ / ÍNDICE</span></div>
-    <div class="menu-links"><a href="#trabajo"><sup>01</sup> Proyectos <span>↗</span></a><a href="#perfil"><sup>02</sup> Perfil <span>↗</span></a><a href="#recorrido"><sup>03</sup> Experiencia <span>↗</span></a><a href="#contacto"><sup>04</sup> Contacto <span>↗</span></a></div>
-    <div class="menu-bottom"><span>BUENOS AIRES, ARGENTINA</span><a href="https://github.com/EnriqueArielLopez" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="assets/ariel-lopez-cv-publico.pdf" download>Descargar CV ↓</a></div>
-  </nav>
+
+  <dialog id="menu" aria-label="Menú">
+    <button type="button">Cerrar</button>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#ia">IA</a><a href="#conocimientos">Conocimientos</a>
+    <a href="#contacto">Contacto</a>
+  </dialog>
+
   <main id="contenido">
-    <div class="opening">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-top"><p class="eyebrow">SAP ABAP / SISTEMAS / DESARROLLO</p><p class="eyebrow">BUENOS AIRES <span class="live-clock">ART</span></p></div>
-        <div class="hero-composition">
-          <h1 id="hero-title"><span class="name-line">ARIEL</span><span class="name-line">LÓPEZ<span class="name-point">.</span></span></h1>
-          <div class="hero-visual">
-            <div class="desk" tabindex="0" role="button" aria-expanded="false" aria-label="Mi entorno de trabajo. Mostrar las tecnologías que uso">
-              <div class="stack" aria-hidden="true">
-                <div class="win win-alv">
-                  <div class="win-bar"><i></i><i></i><i></i><span>ALV · Pedidos abiertos</span></div>
-                  <div class="alv">
-                    <div class="alv-row alv-head"><span>Pedido</span><span>Cliente</span><span>Importe</span><span>Estado</span></div>
-                    <div class="alv-row"><span>4500012873</span><span>100245</span><span>1.240.500</span><b class="ok"></b></div>
-                    <div class="alv-row"><span>4500012874</span><span>100311</span><span>86.900</span><b class="warn"></b></div>
-                    <div class="alv-row"><span>4500012880</span><span>100245</span><span>312.000</span><b class="ok"></b></div>
-                    <div class="alv-row"><span>4500012891</span><span>100502</span><span>45.780</span><b class="err"></b></div>
-                    <div class="alv-row"><span>4500012902</span><span>100118</span><span>990.150</span><b class="ok"></b></div>
-                  </div>
-                </div>
-                <div class="win win-code">
-                  <div class="win-bar"><i></i><i></i><i></i><span>SE38 · ZR_PEDIDOS_ABIERTOS</span></div>
-                  <pre class="code"><code><span class="code-line"><em class="c">* pedidos abiertos por cliente</em></span>
-<span class="code-line"><em class="k">SELECT</em> vbeln, kunnr, netwr</span>
-<span class="code-line">  <em class="k">FROM</em> vbak</span>
-<span class="code-line">  <em class="k">WHERE</em> auart = <em class="s">'ZPED'</em></span>
-<span class="code-line">  <em class="k">INTO TABLE</em> @DATA(lt_ped).</span>
-<span class="code-line"> </span>
-<span class="code-line">cl_salv_table=&gt;factory( ... ).</span>
-<span class="code-line">lo_alv-&gt;display( ).</span><i class="code-cursor"></i></code></pre>
-                </div>
-                <div class="chip chip-transport"><b>✓</b><span>Orden DEVK900231<small>liberada a QAS</small></span></div>
-                <div class="chip chip-perf"><span>ST22<small>0 dumps hoy</small></span><i></i></div>
-              </div>
-              <ul class="orbit" aria-label="Tecnologías que uso"><li><img src="assets/icons/sap.svg" alt="SAP ABAP" title="SAP ABAP" width="30" height="30"></li><li><img src="assets/icons/javascript.svg" alt="JavaScript" title="JavaScript" width="30" height="30"></li><li><img src="assets/icons/python.svg" alt="Python" title="Python" width="30" height="30"></li><li><img src="assets/icons/react.svg" alt="React" title="React" width="30" height="30"></li><li><img src="assets/icons/mysql.svg" alt="MySQL" title="MySQL" width="30" height="30"></li><li><img src="assets/icons/java.svg" alt="Java" title="Java" width="30" height="30"></li><li><img src="assets/icons/html5.svg" alt="HTML" title="HTML" width="30" height="30"></li><li><img src="assets/icons/css3.svg" alt="CSS" title="CSS" width="30" height="30"></li><li><img src="assets/icons/php.svg" alt="PHP" title="PHP" width="30" height="30"></li><li><img src="assets/icons/sqlite.svg" alt="SQLite" title="SQLite" width="30" height="30"></li><li><img src="assets/icons/git.svg" alt="Git" title="Git" width="30" height="30"></li><li><img src="assets/icons/github.svg" alt="GitHub" title="GitHub" width="30" height="30"></li><li><img src="assets/icons/postman.svg" alt="Postman" title="Postman" width="30" height="30"></li><li><img src="assets/icons/trello.svg" alt="Trello" title="Trello" width="30" height="30"></li></ul>
-            </div>
-            <span class="sketch-note"><span class="hint-pointer">pasá el mouse por acá</span><span class="hint-touch">tocá la imagen</span> ↑</span>
-          </div>
-          <div class="hero-bottom">
-            <div class="hero-intro"><p>Soy consultor SAP ABAP desde 2023. Cuando tengo tiempo aprendo otras tecnologías y armo proyectos propios para practicarlas.</p><a class="text-link" href="#trabajo">Ver proyectos <span>↓</span></a></div>
-            <a class="portrait-note" href="#perfil"><img src="assets/ariel-lopez.jpg?v=camisa-blanca" alt="Retrato de Ariel López" width="326" height="435"><span>SOY ARIEL.<br><b>Más sobre mí ↗</b></span></a>
-          </div>
+    <section class="desk" id="inicio" aria-labelledby="titulo">
+      <div class="over">
+        <div class="hero">
+          <p class="tag">Desarrollador SAP ABAP</p>
+          <h1 id="titulo">Programo en SAP y también hago mis propias apps</h1>
+          <p>Trabajé más de tres años con ABAP, haciendo reportes, formularios y soporte para ventas y materiales.</p>
+          <p class="typed"><span id="escrito">Escribí algo, el teclado suena.</span></p>
         </div>
-        <div class="hero-baseline"><span>CONSULTOR SAP ABAP · ANALISTA DE SISTEMAS</span><span>DESLIZÁ PARA VER MÁS ↓</span></div>
-      </section>
-      <section class="work" id="trabajo" aria-labelledby="work-title">
-        <div class="work-heading"><p class="eyebrow">01 / PROYECTOS</p><h2 id="work-title">Proyectos</h2><p>Folio y Lote se pueden probar con datos de ejemplo.<br>Nexo lo estoy desarrollando y por ahora es privado.</p></div>
-
-        <article class="project-track nexo-track" aria-labelledby="nexo-title">
-          <div class="project-pin"><div class="project-panel nexo-panel">
-            <div class="stage-top"><span>01 / NEXO</span><span>PROYECTO PERSONAL · EN CURSO</span><span class="stage-symbol" aria-hidden="true">↗</span></div>
-            <div class="project-art nexo-illustration"><img src="assets/visual/nexo-concept.svg" alt="Ilustración de Nexo: perfiles de negocios alrededor de un radar" width="1200" height="900" loading="lazy"></div>
-            <div class="stage-description"><p>Herramienta para community managers que buscan clientes nuevos.</p><span>EN DESARROLLO</span></div>
-            <h3 id="nexo-title" class="stage-title">nexo<span>↗</span></h3>
-            <div class="stage-actions"><button class="glass-action" data-case="nexo">Sobre Nexo <span>↗</span></button><span>Por ahora no tiene demo pública.</span></div>
-          </div></div>
-        </article>
-
-        <article class="project-track folio-track" id="proyecto-folio" aria-labelledby="folio-title">
-          <div class="project-pin"><div class="project-panel folio-panel app-project">
-            <div class="stage-top"><span>02 / FOLIO</span><span>JAVASCRIPT / SQL / SQLITE</span><span class="stage-symbol" aria-hidden="true">↗</span></div>
-            <div class="stage-description"><span class="project-category">SEGUIMIENTO DE PEDIDOS</span><p>Sirve para llevar el control de pedidos y entregas parciales.</p><p class="project-example">Por ejemplo, si un cliente pide 24 unidades<br>y se entregan 12, quedan 12 pendientes.</p><span>INCLUYE DATOS DE PRUEBA</span></div>
-            <a class="project-art browser-art" href="https://enriqueariellopez.github.io/folio-orders/" aria-label="Abrir la demo de Folio"><div class="browser-bar"><i></i><i></i><i></i><span>folio / pedidos y entregas</span></div><img src="assets/visual/folio-app.png?v=guided-demo-1" alt="Captura de la interfaz de Folio con pedidos y entregas" width="1280" height="720" loading="lazy"></a>
-            <h3 id="folio-title" class="stage-title">folio<span>.</span></h3>
-            <div class="stage-actions"><a class="glass-action" href="https://enriqueariellopez.github.io/folio-orders/">Probar Folio <span>↗</span></a><a class="guide-action" href="https://enriqueariellopez.github.io/folio-orders/?tutorial=1"><span aria-hidden="true">▷</span> Ver cómo funciona</a><a class="source-link" href="https://github.com/EnriqueArielLopez/folio-orders" target="_blank" rel="noopener noreferrer">Código en GitHub ↗</a></div>
-          </div></div>
-        </article>
-
-        <article class="project-track lote-track" id="proyecto-lote" aria-labelledby="lote-title">
-          <div class="project-pin"><div class="project-panel lote-panel app-project">
-            <div class="stage-top"><span>03 / LOTE</span><span>PYTHON / JAVASCRIPT / CSV</span><span class="stage-symbol" aria-hidden="true">↗</span></div>
-            <div class="stage-description"><span class="project-category">REVISIÓN DE PLANILLAS CSV</span><p>Revisa un CSV de materiales antes de cargarlo en otro sistema.</p><p class="project-example">Marca duplicados, campos vacíos y precios mal<br>cargados, y se pueden corregir en la misma pantalla.</p><span>INCLUYE UN CSV DE EJEMPLO</span></div>
-            <a class="project-art browser-art" href="https://enriqueariellopez.github.io/lote-data-quality/" aria-label="Abrir la demo de Lote"><div class="browser-bar"><i></i><i></i><i></i><span>lote / revisión de materiales</span></div><img src="assets/visual/lote-app.png?v=type-1" alt="Captura de Lote con archivo de entrada e informe de validación" width="1280" height="720" loading="lazy"></a>
-            <h3 id="lote-title" class="stage-title">lote<span>/</span></h3>
-            <div class="stage-actions"><a class="glass-action" href="https://enriqueariellopez.github.io/lote-data-quality/">Probar Lote <span>↗</span></a><a class="guide-action" href="https://enriqueariellopez.github.io/lote-data-quality/?tutorial=1"><span aria-hidden="true">▷</span> Ver cómo funciona</a><a class="source-link" href="https://github.com/EnriqueArielLopez/lote-data-quality" target="_blank" rel="noopener noreferrer">Código en GitHub ↗</a></div>
-          </div></div>
-        </article>
-        <p class="work-note">Los datos que aparecen en Folio y Lote son de prueba.</p>
-      </section>
-    </div>
-    <section class="profile section-pad" id="perfil" aria-labelledby="profile-title">
-      <p class="eyebrow">02 / SOBRE MÍ</p>
-      <div class="profile-grid"><div class="profile-portrait reveal"><div class="portrait-frame"><img src="assets/ariel-lopez.jpg?v=camisa-blanca" alt="Retrato de Ariel López, consultor SAP ABAP" width="326" height="435" loading="lazy"></div><div class="portrait-meta"><span>ARIEL LÓPEZ</span><span>BUENOS AIRES ↗</span></div><span class="portrait-stamp" aria-hidden="true">AL<br>↗</span></div><div class="profile-copy reveal"><h2 id="profile-title">Sobre mí</h2><p class="profile-lead">Soy de Buenos Aires y trabajo como consultor SAP ABAP en Practical Solutions, principalmente en los módulos SD y MM.</p><p>Desarrollo reportes, funciones, clases y formularios, y doy soporte sobre desarrollos que ya están en uso. Antes de empezar un desarrollo me gusta hablar con el usuario para entender bien cómo trabaja.</p><p>Estoy cursando la Licenciatura en Sistemas en Da Vinci y, en paralelo, hago proyectos propios para practicar otras tecnologías como JavaScript y Python.</p><a class="pill-link" href="assets/ariel-lopez-cv-publico.pdf" download>Descargar mi CV <span>↙</span></a></div></div>
-      <div class="capabilities"><div class="capabilities-intro"><p class="eyebrow">TECNOLOGÍAS</p><p>Lo que uso en el trabajo<br>y en mis proyectos.</p></div><div class="skills-list"><details open><summary><span><small>01</small> SAP & ERP</span><span class="details-sign" aria-hidden="true"></span></summary><div class="skills-content"><p>Desarrollo ABAP para SD y MM: reportes ALV, CDS Views, funciones, clases, formularios y mejoras sobre programas Z.</p><div class="tags"><span>ABAP</span><span>SD / MM</span><span>CDS Views</span><span>Smartforms</span><span>Adobe Forms</span><span>SAP Query</span></div></div></details><details><summary><span><small>02</small> Desarrollo & datos</span><span class="details-sign" aria-hidden="true"></span></summary><div class="skills-content"><p>Lo aprendí en la facultad y en cursos como el de Coderhouse. Lo uso en mis proyectos personales.</p><div class="tags"><span>JavaScript</span><span>React</span><span>HTML / CSS</span><span>Java</span><span>Python</span><span>PHP</span><span>SQL</span><span>MySQL</span></div></div></details><details><summary><span><small>03</small> Herramientas & colaboración</span><span class="details-sign" aria-hidden="true"></span></summary><div class="skills-content"><p>Postman para probar APIs, Trello para organizar tareas y GitHub para el código.</p><div class="tags"><span>Postman</span><span>Trello</span><span>GitHub</span></div></div></details></div></div>
+      </div>
+      <div class="stage">
+        <div class="tall" aria-hidden="true"><div><span>ABAP</span><i></i><span>ABAP</span><i></i><span>ABAP</span><i></i><span>ABAP</span><i></i><span>ABAP</span><i></i><span>ABAP</span><i></i></div></div>
+        <canvas role="img" aria-label="Un teclado mecánico que se desarma en cuatro capas"></canvas>
+        <article class="layer"><div><h3>Reportes y formularios</h3><p>Reportes ALV, Smartforms y Adobe Forms. Es lo que la gente abre e imprime todos los días.</p></div></article>
+        <article class="layer"><div><h3>Programas en ABAP</h3><p>Funciones, clases y programas Z. También arreglo y mejoro los que ya están andando.</p></div></article>
+        <article class="layer"><div><h3>Datos</h3><p>CDS Views y SQL, para traer la información que después se ve en los reportes.</p></div></article>
+        <article class="layer"><div><h3>Ventas y materiales</h3><p>SD y MM son los módulos de SAP con los que más trabajé.</p></div></article>
+      </div>
     </section>
 
-    <section class="journey section-pad" id="recorrido" aria-labelledby="journey-title"><div class="journey-heading"><p class="eyebrow">03 / EXPERIENCIA Y ESTUDIOS</p><h2 id="journey-title">Experiencia<br>y formación</h2></div><div class="journey-content"><div class="timeline-group"><h3>Experiencia <span>↘</span></h3><article class="timeline-row reveal"><p class="timeline-date">MAR 2023 – HOY</p><div><h4>Practical Solutions</h4><p class="role">Consultor SAP ABAP</p><p>Desarrollo de reportes ALV y CDS Views, funciones y clases ABAP, Smartforms y Adobe Forms. Soporte y mejoras sobre programas Z existentes.</p><button class="text-link" data-case="sap">Ver más <span>↗</span></button></div></article><article class="timeline-row reveal"><p class="timeline-date">ENE 2017 – ABR 2019</p><div><h4>GCBA</h4><p class="role">Pasante en el área de sistemas</p><p>Carga y control de datos en SAP y en bases de datos internas.</p></div></article></div><div class="timeline-group education"><h3>Formación <span>↘</span></h3><article class="education-row"><div><h4>Licenciatura en Sistemas</h4><p>Escuela de Multimedia Da Vinci</p></div><span class="small-tag">EN CURSO</span></article><article class="education-row"><div><h4>Tecnicatura en Computación</h4><p>Reconquista de Buenos Aires</p></div><span class="small-tag">FINALIZADO</span></article><article class="education-row"><div><h4>Desarrollo Web</h4><p>Coderhouse</p></div><span class="small-tag">2022</span></article></div><div class="languages"><p class="eyebrow">IDIOMAS</p><p>Castellano <span>Nativo</span></p><p>Inglés <span>Lectura técnica intermedia</span></p></div></div></section>
+    <section class="show" id="proyectos" aria-labelledby="proyectos-titulo">
+      <h2 class="sr" id="proyectos-titulo">Proyectos</h2>
+      <div class="show-stage">
+        <article class="project folio" data-tone="">
+          <h3>Folio</h3>
+          <img src="assets/folio.webp" alt="Pantalla de Folio" width="1920" height="1200" loading="lazy" decoding="async">
+          <div><p>Para seguir pedidos que se entregan de a partes. Ves qué ya salió, qué falta y qué está atrasado.</p><a class="btn" href="https://enriqueariellopez.github.io/folio-orders/">Abrir Folio</a><a href="https://github.com/EnriqueArielLopez/folio-orders">Código</a></div>
+        </article>
+        <article class="project lote" data-tone="">
+          <h3>Lote</h3>
+          <img src="assets/lote.webp" alt="Pantalla de Lote" width="1920" height="1200" loading="lazy" decoding="async">
+          <div><p>Subís una planilla, te marca los errores y los corregís ahí mismo.</p><a class="btn" href="https://enriqueariellopez.github.io/lote-data-quality/">Abrir Lote</a><a href="https://github.com/EnriqueArielLopez/lote-data-quality">Código</a></div>
+        </article>
+        <article class="project nexo" data-tone="light">
+          <h3>Nexo</h3>
+          <img src="assets/nexo.webp" alt="Pantalla de Nexo" width="1920" height="1200" loading="lazy" decoding="async">
+          <div><p>Un programa de Windows para buscar clientes en Instagram y saber a quién ya le escribiste.</p><a class="btn" href="https://github.com/EnriqueArielLopez/nexo/releases/latest">Descargar Nexo</a><a href="https://github.com/EnriqueArielLopez/nexo">Código</a></div>
+        </article>
+        <article class="project long dora" data-tone="light">
+          <h3>Hotel Dora</h3>
+          <img src="assets/dora.webp" alt="Pantalla de Hotel Dora" width="1920" height="1200" loading="lazy" decoding="async">
+          <div><p>La web de un hotel de Termas de Río Hondo, con reservas por fecha y un panel para manejarlas. Es una demo.</p><a class="btn" href="demos/hotel-dora/">Abrir el hotel</a></div>
+        </article>
+        <article class="project long mila" data-tone="light">
+          <h3>Señora Mila</h3>
+          <img src="assets/mila.webp" alt="Pantalla de Señora Mila" width="1920" height="1200" loading="lazy" decoding="async">
+          <div><p>La web de una sanguchería de Termas de Río Hondo. Elegís de la carta y mandás el pedido por WhatsApp. Es una versión de prueba.</p><a class="btn" href="demos/senora-mila/">Abrir la carta</a></div>
+        </article>
+        <article class="project long termal" data-tone="">
+          <h3>Cosmética Termal</h3>
+          <img src="assets/termal.webp" alt="Pantalla de Cosmética Termal" width="1920" height="1200" loading="lazy" decoding="async">
+          <div><p>Una tienda online: elegís los productos y mandás el pedido por WhatsApp. Es una versión de prueba.</p><a class="btn" href="https://enriqueariellopez.github.io/cosmetica-termal-demo/">Abrir la tienda</a></div>
+        </article>
+        <canvas aria-hidden="true"></canvas>
+        <ul class="names" aria-label="Elegir proyecto"><li><button type="button">Folio</button></li><li><button type="button">Lote</button></li><li><button type="button">Nexo</button></li><li><button type="button">Hotel Dora</button></li><li><button type="button">Señora Mila</button></li><li><button type="button">Cosmética Termal</button></li></ul>
+      </div>
+    </section>
 
-    <section class="contact section-pad" id="contacto" aria-labelledby="contact-title"><div class="contact-top"><p class="eyebrow">04 / CONTACTO</p><span class="eyebrow">BUENOS AIRES</span></div><h2 id="contact-title">NOS<br>CONTACTAMOS<span>.</span><a href="mailto:ariellopez2097@gmail.com" aria-label="Escribir un correo a Ariel López">↗</a></h2><div class="contact-bottom"><p>Si querés contactarme por un proyecto o una propuesta<br>laboral, podés escribirme por mail o WhatsApp.</p><div class="contact-links"><a href="mailto:ariellopez2097@gmail.com">ariellopez2097@gmail.com <span>↗</span></a><a href="https://wa.me/541127920061" target="_blank" rel="noopener noreferrer">WhatsApp <span>↗</span></a><a class="github-link" href="https://github.com/EnriqueArielLopez" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><button id="copy-email" class="text-link">Copiar email <span>⧉</span></button></div></div><div class="contact-signature" aria-hidden="true">ARIEL LÓPEZ</div></section>
+    <section class="wrap story" id="experiencia" aria-labelledby="exp-titulo">
+      <h2 id="exp-titulo">Arranqué como pasante, cargando datos en SAP. Después pasé a <mark>programar en ABAP</mark> y trabajé en eso más de tres años.</h2>
+      <div class="story-grid">
+        <img src="assets/ariel.webp" alt="Ariel López, de camisa blanca" width="652" height="815" loading="lazy">
+        <div class="lines">
+          <article><h3>Practical Solutions</h3><p>Consultor SAP ABAP. Hacía reportes, formularios y programas Z, analizaba pedidos y daba soporte en ventas y materiales.</p><span>2023 a 2026</span></article>
+          <article><h3>Gobierno de la Ciudad de Buenos Aires</h3><p>Pasante de Sistemas. Cargaba y controlaba datos en SAP y en bases de datos.</p><span>2017 a 2019</span></article>
+          <article><h3>Licenciatura en Sistemas</h3><p>Escuela de Multimedia Da Vinci. Antes, Tecnicatura en Computación en Reconquista de Buenos Aires y Desarrollo Web en Coderhouse, 2022.</p><span>En curso</span></article>
+          <article><h3>Idiomas</h3><p>Español. Inglés, para leer documentación técnica.</p><span></span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap auto" id="ia" aria-labelledby="ia-titulo">
+      <h2 id="ia-titulo">Programo con ayuda de la IA</h2>
+      <p class="auto-lead">Uso tres herramientas y cada una me sirve para algo distinto. Tocá una y mirá un ejemplo.</p>
+      <div class="ai">
+        <ul class="tools">
+          <li><button type="button" aria-pressed="true" aria-controls="ia-ejemplo">Claude Code</button></li>
+          <li><button type="button" aria-pressed="false" aria-controls="ia-ejemplo">Codex</button></li>
+          <li><button type="button" aria-pressed="false" aria-controls="ia-ejemplo">Copilot</button></li>
+        </ul>
+        <div class="ai-screen" id="ia-ejemplo">
+          <p class="ai-chat">Leé los precios del Excel, sumales el recargo y actualizá la tienda.</p>
+          <p class="ai-done">Leyó precios.xlsx</p>
+          <p class="ai-done">Cambió cargar_precios.py</p>
+          <p class="ai-done">Corrió las pruebas</p>
+          <p class="ai-check">Miro cada cambio y comparo algunos precios con el Excel.</p>
+        </div>
+        <ol class="ai-steps">
+          <li><h3>Yo pido</h3><p>Le explico con palabras lo que necesito.</p></li>
+          <li><h3>La IA propone</h3><p>Lee el proyecto, cambia los archivos y lo prueba.</p></li>
+          <li><h3>Yo reviso</h3><p>Miro qué tocó antes de darlo por bueno.</p></li>
+        </ol>
+      </div>
+      <h3 class="auto-sub">Tareas que automaticé</h3>
+      <div class="lines">
+        <article><h3>Cargar precios</h3><p>La tienda de Cosmética Termal toma los precios de un Excel. Un programa en Python los pasa a la web y les suma el recargo, así nadie los carga uno por uno.</p><span>Python</span></article>
+        <article><h3>Buscar clientes</h3><p>Nexo busca negocios y deja preparada la propuesta para cada uno. También se puede usar desde Claude.</p><span>Node.js</span></article>
+      </div>
+    </section>
+
+    <section class="wrap know" id="conocimientos" aria-labelledby="saber-titulo">
+      <h2 id="saber-titulo">Con qué trabajo</h2>
+      <div class="know-grid">
+        <div class="know-answer" aria-live="polite"><strong></strong><p></p><a href="#proyectos" hidden></a></div>
+        <ul>
+          <li><button type="button" data-use="Lo usé todos los días en Practical Solutions, de marzo de 2023 a octubre de 2026."><span>ABAP</span><span>SAP</span></button></li>
+          <li><button type="button" data-use="Listados para consultar información adentro de SAP."><span>Reportes ALV</span><span>SAP</span></button></li>
+          <li><button type="button" data-use="Para armar los datos que usan los reportes y las consultas."><span>CDS Views</span><span>SAP</span></button></li>
+          <li><button type="button" data-use="Para resolver lo que iban pidiendo los usuarios."><span>Funciones y clases</span><span>SAP</span></button></li>
+          <li><button type="button" data-use="Son los programas propios de cada empresa. Corregí y mejoré varios que ya se estaban usando."><span>Programas Z</span><span>SAP</span></button></li>
+          <li><button type="button" data-use="Consultas con la herramienta que ya trae SAP."><span>SAP Query</span><span>SAP</span></button></li>
+          <li><button type="button" data-use="Formularios para imprimir: los armé y los mantuve."><span>Smartforms</span><span>SAP</span></button></li>
+          <li><button type="button" data-use="Formularios en PDF: los armé y los mantuve."><span>Adobe Forms</span><span>SAP</span></button></li>
+          <li><button type="button" data-use="SD es ventas y MM es materiales. Son los dos módulos con los que más trabajé."><span>SD y MM</span><span>SAP</span></button></li>
+          <li><button type="button" data-use="Lo usé en Folio, para controlar que los importes den bien." data-href="https://github.com/EnriqueArielLopez/folio-orders" data-link="Ver el código de Folio"><span>SQL</span><span>Datos</span></button></li>
+          <li><button type="button" data-use="Lo estudié, pero todavía no tengo un proyecto público para mostrar."><span>MySQL</span><span>Datos</span></button></li>
+          <li><button type="button" data-use="Es la base donde Folio controla sus cuentas." data-href="https://github.com/EnriqueArielLopez/folio-orders" data-link="Ver el código de Folio"><span>SQLite</span><span>Datos</span></button></li>
+          <li><button type="button" data-use="Con esto hice Folio, Lote, Nexo y el 3D de esta página."><span>JavaScript</span><span>Código</span></button></li>
+          <li><button type="button" data-use="Hice una versión de Lote que se usa por consola." data-href="https://github.com/EnriqueArielLopez/lote-data-quality" data-link="Ver el código de Lote"><span>Python</span><span>Código</span></button></li>
+          <li><button type="button" data-use="Lo estudié y lo usé en la facultad."><span>Java</span><span>Código</span></button></li>
+          <li><button type="button" data-use="Lo estudié, pero todavía no tengo un proyecto público para mostrar."><span>PHP</span><span>Código</span></button></li>
+          <li><button type="button" data-use="Lo estudié en Coderhouse y lo usé en la facultad."><span>React</span><span>Web</span></button></li>
+          <li><button type="button" data-use="Todos mis proyectos web, incluida esta página."><span>HTML y CSS</span><span>Web</span></button></li>
+          <li><button type="button" data-use="Lo uso para programar, revisar y probar código."><span>Claude Code</span><span>IA</span></button></li>
+          <li><button type="button" data-use="Lo uso para escribir y revisar código."><span>Codex</span><span>IA</span></button></li>
+          <li><button type="button" data-use="Me va sugiriendo código mientras escribo."><span>Copilot</span><span>IA</span></button></li>
+          <li><button type="button" data-use="Para probar APIs."><span>Postman</span><span>Web</span></button></li>
+          <li><button type="button" data-use="Para ordenar tareas y seguir pedidos."><span>Trello</span><span>Web</span></button></li>
+          <li><button type="button" data-use="Acá está el código de todo lo que muestro." data-href="https://github.com/EnriqueArielLopez" data-link="Ver mi GitHub"><span>GitHub</span><span>Web</span></button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="contact">
+        <h2 id="contacto-titulo">¿Buscás un desarrollador ABAP? Escribime</h2>
+        <a class="mail" href="mailto:ariellopez2097@gmail.com">ariellopez2097@gmail.com</a>
+        <div>
+          <button id="copiar" type="button">Copiar mail</button>
+          <a href="https://wa.me/541127920061">WhatsApp</a>
+          <a href="assets/cv-ariel-lopez.pdf" download>Descargar CV</a>
+          <a href="https://github.com/EnriqueArielLopez">GitHub</a>
+          <button id="motion" type="button">Pausar movimiento</button>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer><span>© <span id="year">2026</span> ARIEL LÓPEZ</span><span>BUENOS AIRES, ARGENTINA.</span><a href="#inicio">Volver arriba ↑</a></footer>
-  <button class="floating-menu" aria-label="Abrir navegación" hidden>Índice <span>↗</span></button>
-  <dialog data-lenis-prevent id="case-dialog" aria-labelledby="case-title"><div class="dialog-top"><span class="eyebrow" id="case-label"></span><button class="dialog-close" aria-label="Cerrar detalle del proyecto">Cerrar <span>×</span></button></div><div id="case-body"></div></dialog>
-  <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
