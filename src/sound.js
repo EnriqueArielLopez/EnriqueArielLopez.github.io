@@ -122,7 +122,10 @@ function build() {
   limit.release.value = 0.1;
   out = ctx.createGain();
   out.gain.value = 0;
-  out.connect(limit).connect(ctx.destination);
+  // Volumen general de la página: va al final para que todo baje parejo
+  const volume = ctx.createGain();
+  volume.gain.value = 0.5;
+  out.connect(limit).connect(volume).connect(ctx.destination);
   const room = makeRoom(ctx);
   out.connect(room.input);
   room.output.connect(limit);
