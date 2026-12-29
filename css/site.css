@@ -85,6 +85,7 @@ h2 { font-size: clamp(2rem, 3.9vw, 3.75rem); }
 .is-live .project h3 { position: absolute; left: 0; right: 0; top: calc(5.4rem + 5.5svh); text-align: center; text-indent: -.06em; }
 .is-live .long h3 { top: calc(5.4rem + 7svh); } .is-live .termal h3 { top: calc(5.4rem + 11svh); }
 .is-live .project > div { position: absolute; right: var(--side); bottom: var(--side); width: 17.5rem; }
+.is-live .project > div { opacity: var(--text, 1); }
 .is-live .names { position: absolute; left: var(--side); bottom: calc(var(--side) - .4rem); display: block; }
 .names button { display: block; min-height: 2.75rem; font-size: 1.25rem; font-weight: 500; letter-spacing: -.02em; opacity: .72; transition: opacity .3s, transform .5s var(--out); }
 .names button:hover { opacity: 1; }
@@ -170,29 +171,52 @@ mark { padding: 0 .12em; margin: 0 -.12em; -webkit-box-decoration-break: clone; 
   .story-grid { grid-template-columns: 15rem 1fr; }
 }
 @media (max-width: 760px) {
-  .top { top: .6rem; height: 3.8rem; gap: 1.1rem; padding: 0 1.1rem; }
+  .top { top: 0; left: 0; right: 0; height: 3.9rem; gap: 1.1rem; padding: 0 var(--side); border-radius: 0 0 14px 14px; }
   .name { font-size: 1.15rem; }
-  .tall { right: -.6rem; } .tall div { font-size: 6rem; } .tall i { width: 1.3rem; height: 1.3rem; margin: 1.4rem 0; }
-  .hero { padding-top: 7.2rem; }
-  .tag { margin-left: -.4rem; }
-  h1 { font-size: 1.95rem; max-width: 18rem; }
-  .hero > p:not(.tag) { max-width: 18rem; margin-top: 1rem; }
-  .layer { top: 6.5rem; right: var(--side); transform: none; }
-  .story-grid, .know-grid { grid-template-columns: 1fr; }
-  .story-grid img { width: 13rem; }
-  .story h2 { text-indent: 0; } .story h2::before { display: none; }
-  .know-answer { z-index: 2; top: 5rem; min-height: 15.5rem; padding: 1.4rem; } .know-answer p { font-size: 1.05rem; margin-top: 1rem; }
+  .story-grid, .know-grid { grid-template-columns: minmax(0, 1fr); }
+  .story h2 { font-size: 1.85rem; text-indent: 0; } .story h2::before { display: none; }
+  .wrap h2, .auto-lead { text-align: center; margin-inline: auto; text-wrap: balance; }
+  .auto-sub { text-align: center; }
+  .story-grid img { aspect-ratio: 1 / 1.1; object-fit: cover; object-position: 50% 20%; }
+  .know-answer { position: static; min-height: 0; margin: .5rem 0 .9rem; padding: 1.1rem 1.3rem; border-radius: 12px; animation: said .35s var(--out); }
+  .know-answer strong { display: none; } .know-answer p { margin: 0; font-size: 1.05rem; } .know-answer a { margin-top: .3rem; }
+  .know li button[aria-pressed="true"] { border-color: transparent; }
+  .contact { text-align: center; } .contact h2 { font-size: clamp(1.7rem, 7.6vw, 2.4rem); }
+  .mail { margin-top: 2.2rem; font-size: clamp(1.05rem, 5.2vw, 1.5rem); }
+  .contact div { justify-content: center; gap: .2rem 1.6rem; }
 }
-@media (max-width: 760px) {
-  .is-live .project h3 { font-size: 31vw; top: 6.8rem; } .is-live .long h3 { top: 6rem; font-size: 25vw; line-height: .86; white-space: normal; } .is-live .termal h3 { font-size: 17.5vw; line-height: .92; }
-  .is-live .project > div { left: var(--side); right: var(--side); bottom: 1.75rem; width: auto; }
-  .is-live .names { bottom: 13.5rem; display: flex; gap: 0 1.1rem; left: var(--side); right: 0; overflow-x: auto; scrollbar-width: none; }
-  .names button { font-size: 1rem; white-space: nowrap; letter-spacing: 0; } .names [aria-current="true"] { transform: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; } .names li::before { content: none; }
+/* Celular y tablet parados: todo al medio */
+@media (max-width: 1100px) and (orientation: portrait) {
+  .hero { min-height: 0; padding-top: 6.4rem; text-align: center; }
+  .tag { margin: 0 auto .5rem; transform-origin: center; }
+  h1 { max-width: 11.5em; margin-inline: auto; font-size: clamp(1.7rem, 8.3vw, 2.5rem); }
+  .hero > p:not(.tag) { max-width: 21rem; margin: .9rem auto 0; } .hero .typed { margin-top: .7rem !important; }
+  .tall { left: 0; right: 0; top: auto; bottom: 7svh; height: auto; }
+  .tall div { flex-direction: row; width: max-content; font-size: 38vw; } .tall span { writing-mode: horizontal-tb; rotate: none; }
+  .tall i { width: 1.6rem; height: 1.6rem; margin: 0 1.6rem; }
+  .layer { top: 6.2rem; left: var(--side); right: var(--side); max-width: none; transform: none; text-align: center; }
+  .layer h3 { font-size: clamp(1.8rem, 8.6vw, 2.6rem); text-wrap: balance; } .layer p { max-width: 21rem; margin: .9rem auto 0; font-size: 1.05rem; }
+  .is-live .show-stage { --bar: calc(100lvh - 100svh); height: 100lvh; }
+  .is-live .project h3, .is-live .long h3, .is-live .termal h3 { top: 4.2rem; display: grid; place-content: center; height: clamp(6.4rem, 20svh, 12rem); padding: 0 var(--side); font-size: min(30vw, 15svh); text-indent: 0; }
+  .is-live .long h3 { font-size: min(24vw, 10.4svh); line-height: .88; white-space: normal; } .is-live .termal h3 { font-size: min(16.8vw, 9.8svh); }
+  .is-live .project > div { left: var(--side); right: var(--side); bottom: calc(1.4rem + var(--bar)); display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; align-items: center; width: auto; height: 10.7rem; text-align: center; }
+  .is-live .project p { flex: 1 0 100%; font-size: 1.05rem; text-wrap: balance; } .is-live .project div > a { margin: 0 .7rem; }
+  .is-live .names { left: 0; right: 0; bottom: calc(12rem + var(--bar)); display: flex; justify-content: center; }
+  .names button { position: relative; width: 2.75rem; font-size: 0; transform: none !important; }
+  .names button::before { content: ""; position: absolute; left: 50%; top: 50%; width: .6rem; height: .6rem; border-radius: 1rem; background: currentColor; translate: -50% -50%; transition: width .4s var(--out); }
+  .names [aria-current="true"]::before { width: 1.7rem; }
+  .names li::before { content: none; }
+}
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+  .hero { padding-top: 9rem; } .layer { top: 8.5rem; }
+  .is-live .project h3, .is-live .long h3, .is-live .termal h3 { top: 6.8rem; }
 }
 /* Celular chico */
-@media (max-width: 760px) and (max-height: 699px) and (orientation: portrait) {
-  .is-live .project h3 { top: 5.2rem; font-size: 25vw; } .is-live .long h3 { top: 5rem; font-size: 16vw; } .is-live .termal h3 { font-size: 14.5vw; }
-  .is-live .names { bottom: 12.4rem; } .is-live .project > div { bottom: 1.2rem; }
+@media (max-width: 760px) and (max-height: 660px) and (orientation: portrait) {
+  .hero { padding-top: 5.2rem; } .hero > p:not(.tag) { font-size: .95rem; line-height: 1.45; }
+  .layer { top: 5.2rem; }
+  .is-live .project h3, .is-live .long h3, .is-live .termal h3 { height: 6.4rem; font-size: 26vw; } .is-live .long h3 { font-size: 15.5vw; white-space: nowrap; } .is-live .termal h3 { font-size: 13vw; white-space: normal; }
+  .is-live .project > div { bottom: calc(.7rem + var(--bar)); height: 10.4rem; } .is-live .project p { margin-bottom: .7rem; font-size: 1rem; line-height: 1.42; } .is-live .names { bottom: calc(11rem + var(--bar)); }
 }
 /* Celular acostado */
 @media (max-height: 520px) and (orientation: landscape) {
