@@ -5,6 +5,7 @@ import { startAi } from './ia.js';
 import { soundOn, setSound, onSoundChange, wake, tick } from './sound.js';
 
 const $ = (selector) => document.querySelector(selector);
+const phone = matchMedia('(max-width: 1100px) and (orientation: portrait)');
 
 setupMotionButton($('#motion'));
 
@@ -28,7 +29,7 @@ const written = $('#escrito');
 let text = '';
 function type(key) {
   if (key === 'Backspace') text = text.slice(0, -1);
-  else if (key.length === 1) text = (text + key).slice(-34);
+  else if (key.length === 1) text = (text + key).slice(phone.matches ? -20 : -34);
   else return;
   written.textContent = text || 'Escribí algo, el teclado suena.';
 }
@@ -44,7 +45,12 @@ startAi($('#ia'));
 
 // La palabra vertical avanza con el scroll
 const tall = $('.tall div');
-const slide = () => { if (!motionOff()) tall.style.transform = `translateY(${-((scrollY * 0.45) % (tall.scrollHeight / 6))}px)`; };
+const slide = () => { if (!motionOff()) {
+  // En el celular la palabra va acostada y avanza de costado
+  const flat = phone.matches;
+  const loop = (flat ? tall.scrollWidth : tall.scrollHeight) / 6;
+  tall.style.transform = `translate${flat ? 'X' : 'Y'}(${-((scrollY * 0.45) % loop)}px)`;
+} };
 addEventListener('scroll', slide, { passive: true });
 
 const menu = $('#menu');
@@ -53,11 +59,17 @@ menu.addEventListener('click', (event) => { if (event.target === menu || event.t
 
 const answer = $('.know-answer');
 const skills = [...document.querySelectorAll('.know li button')];
+// En el celular la respuesta se abre abajo de lo que tocaste; en la compu queda fija al costado
+const grid = $('.know-grid');
+const stacked = matchMedia('(max-width: 760px)');
+const place = (button) => { if (stacked.matches) button.after(answer); else grid.prepend(answer); };
+stacked.addEventListener('change', () => place(skills.find((b) => b.getAttribute('aria-pressed') === 'true')));
 function pick(button) {
   if (button.getAttribute('aria-pressed') === 'true') return;
   skills.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
   answer.querySelector('strong').textContent = button.firstElementChild.textContent;
   answer.querySelector('p').textContent = button.dataset.use;
+  place(button);
   const link = answer.querySelector('a');
   link.hidden = !button.dataset.href;
   if (button.dataset.href) { link.href = button.dataset.href; link.textContent = button.dataset.link; }

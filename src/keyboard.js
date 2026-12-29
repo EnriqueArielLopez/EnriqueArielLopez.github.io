@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { motionOff, onMotionChange } from './motion.js';
+import { fit, motionOff, onMotionChange } from './motion.js';
 import { keyDown, keyUp, piece, slide } from './sound.js';
 
 // Cuánto tiene que abrirse el teclado para que suene cada capa
@@ -170,6 +170,9 @@ export function startKeyboard({ section, canvas, onType }) {
   let wasOpen = false;
   let gap = null;
   let facing = -1;
+  // En el celular el teclado entra entero debajo del texto: acá se guarda dónde termina cada texto
+  let free = [0, 0];
+  const corners = [-1, 1].flatMap((x) => [-1, 1].flatMap((z) => [-1, 1].map((y) => [x * 7.95, y, z * 2.95])));
 
   function resize() {
     const w = canvas.clientWidth;
@@ -178,6 +181,11 @@ export function startKeyboard({ section, canvas, onType }) {
     renderer.setPixelRatio(Math.min(devicePixelRatio, w < 760 ? 1.75 : 1.5));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    const from = section.getBoundingClientRect().top;
+    free = [
+      section.querySelector('.typed').getBoundingClientRect().bottom - from,
+      Math.max(...steps.map((s) => s.offsetTop + s.offsetHeight)),
+    ];
   }
   const goal = () => { const r = section.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
   // La primera pantalla es la portada; después, cuatro capas
@@ -186,7 +194,7 @@ export function startKeyboard({ section, canvas, onType }) {
   function draw(p, dt) {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
-    const narrow = w < 760;
+    const narrow = w <= 1100 && h > w;
     const go = ease(part(p, 0.02, 0.17));
     const open = ease(part(p, 0.1, 0.24)) * (1 - ease(part(p, 0.93, 1)));
     parts.forEach((g, i) => {
@@ -195,15 +203,20 @@ export function startKeyboard({ section, canvas, onType }) {
       g.position.set(focus * (narrow ? 0.5 : 1.15), spread[i] * open, focus * (narrow ? 0.4 : 0.9));
     });
     rig.position.y = open * 2.2;
-    rig.rotation.y = mix(narrow ? -0.5 : -0.42, -0.62 + p * 0.42, go);
+    rig.rotation.y = mix(narrow ? -0.86 : -0.42, (narrow ? -0.8 : -0.62) + p * 0.42, go);
     floor.material.opacity = 0.34 - open * 0.16;
-    const pitch = mix(narrow ? 0.98 : 0.86, 0.42, go);
-    const dist = narrow ? mix(76, 88, go) : mix(46, 54, go) * Math.max(1, 1.5 / (w / h));
-    camera.position.set(0, Math.sin(pitch) * dist, Math.cos(pitch) * dist);
-    camera.lookAt(0, 0, 0);
-    const dx = narrow ? mix(0.1, 0.02, go) : mix(0.225, 0.21, go);
-    const dy = narrow ? mix(0.26 + Math.max(0, (760 - h) / h) * 0.42, 0.17, go) : mix(0.225, 0.09, go);
-    camera.setViewOffset(w, h, -dx * w, -dy * h, w, h);
+    const pitch = mix(narrow ? 1.02 : 0.86, 0.42, go);
+    const dist = mix(46, 54, go) * Math.max(1, 1.5 / (w / h));
+    const place = (d) => { camera.position.set(0, Math.sin(pitch) * d, Math.cos(pitch) * d); camera.lookAt(0, 0, 0); };
+    if (narrow) {
+      rig.updateMatrixWorld();
+      const points = corners.map(([x, y, z]) => new THREE.Vector3(x, y < 0 ? spread[3] * open - 0.9 : spread[0] * open + 1.05, z).applyMatrix4(rig.matrixWorld));
+      const top = mix(free[0], free[1], go) + 18;
+      fit(camera, points, w, h, top, Math.max(top + 150, h - 26), place, 80);
+    } else {
+      place(dist);
+      camera.setViewOffset(w, h, -mix(0.225, 0.21, go) * w, -mix(0.225, 0.09, go) * h, w, h);
+    }
     keys.forEach((k) => { k.mesh.position.y = 0.72 - k.press * 0.24; });
     renderer.render(scene, camera);
     if (gap !== null && dt && !motionOff()) {
@@ -267,14 +280,17 @@ export function startKeyboard({ section, canvas, onType }) {
     held = k;
     if (held) press(held);
   });
-  section.addEventListener('pointerdown', (e) => {
+  const tap = (e) => {
     if (e.target.closest('a, button')) return;
     const k = find(e);
     if (!k) return;
     release(k, true);
     setTimeout(() => { press(k); if (k.text.length === 1) onType?.(k.text); }, 20);
     setTimeout(() => release(k), 130);
-  });
+  };
+  // Con el dedo se escribe al levantarlo: si solo estaba deslizando la página, no se toca ninguna tecla
+  section.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') tap(e); });
+  section.addEventListener('pointerup', (e) => { if (e.pointerType === 'touch') tap(e); });
   section.addEventListener('pointerleave', () => { if (held) release(held); held = null; });
 
   new IntersectionObserver(([e]) => { near = e.isIntersecting; ask(); }).observe(section);

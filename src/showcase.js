@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { motionOff, onMotionChange } from './motion.js';
+import { fit, motionOff, onMotionChange } from './motion.js';
 import { keyDown, wind } from './sound.js';
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -107,6 +107,8 @@ export async function startShowcase(section) {
   let leaning = 0;
   let landed = 0;
   let spin = null;
+  let rest = -0.2;
+  const list = section.querySelector('.names');
 
   // Se mide la sección y no la ventana: en el celular la ventana cambia de alto cuando se esconde la barra
   const step = () => section.offsetHeight * 135 / ((panels.length - 0.65) * 135 + 100);
@@ -118,23 +120,35 @@ export async function startShowcase(section) {
     renderer.setPixelRatio(Math.min(devicePixelRatio, w < 760 ? 1.75 : 1.5));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const narrow = w < 760 && h > w;
+    const narrow = w <= 1100 && h > w;
     // Un celular acostado: la notebook va a la izquierda y el texto a la derecha
     const short = h < 520 && w > h;
-    const dist = short ? 27 : narrow ? (14 / camera.aspect + 9) * (h < 700 ? 1.2 : 1) : Math.max(24, 36 / camera.aspect);
-    camera.position.set(0, dist * 0.3, dist);
-    camera.lookAt(0, 1.75, 0);
-    camera.setViewOffset(w, h, short ? w * 0.13 : 0, narrow ? h * (h < 700 ? 0.035 : -0.012) : short ? -h * 0.1 : -h * 0.125, w, h);
+    const dist = short ? 27 : Math.max(24, 36 / camera.aspect);
+    const place = (d) => { camera.position.set(0, d * 0.3, d); camera.lookAt(0, 1.75, 0); };
+    rest = narrow ? -0.13 : -0.2;
+    if (narrow && panels[0].offsetHeight) {
+      note.rotation.y = rest;
+      note.position.y = 0;
+      note.updateMatrixWorld(true);
+      const points = [[-3.1, 0, 2.1], [3.1, 0, 2.1], [-3.1, 0, -2.1], [3.1, 0, -2.1], [-3.1, 4.2, -3.05], [3.1, 4.2, -3.05]].map((p) => new THREE.Vector3(...p).applyMatrix4(note.matrixWorld));
+      const title = panels[0].querySelector('h3');
+      fit(camera, points, w, h, title.offsetTop + title.offsetHeight + 8, list.offsetTop - 14, place, 40);
+      return;
+    }
+    place(dist);
+    camera.setViewOffset(w, h, short ? w * 0.13 : 0, short ? -h * 0.1 : -h * 0.125, w, h);
     camera.updateProjectionMatrix();
   }
   function draw(u, dt) {
     const k = Math.min(panels.length - 1, Math.floor(u));
     const f = k === panels.length - 1 ? 0 : ease(clamp((u - k - 0.35) / 0.65));
     const reach = Math.hypot(innerWidth, innerHeight) * 0.62;
-    panels.forEach((p, i) => { p.style.clipPath = i <= k ? 'none' : i === k + 1 && f ? `circle(${f * reach}px at 50% 58%)` : 'circle(0px at 50% 58%)'; });
+    panels.forEach((p, i) => { p.style.clipPath = i <= k ? 'none' : i === k + 1 && f ? `circle(${f * reach}px at 50% 58%)` : 'circle(0px at 50% 58%)';
+      // El texto sale antes de que lo corte el círculo y el nuevo entra cuando ya hay lugar
+      p.style.setProperty('--text', i === k ? clamp(1 - f * 5) : i === k + 1 ? clamp((f - 0.72) / 0.28) : 0); });
     const now = f > 0.5 ? k + 1 : k;
     pane.material.map = screens[now];
-    note.rotation.y = -0.2 + lean + f * Math.PI * 2;
+    note.rotation.y = rest + lean + f * Math.PI * 2;
     note.position.y = Math.sin(f * Math.PI) * 0.7;
     const angle = (k + f) * Math.PI * 2;
     if (spin !== null && dt) wind((angle - spin) / dt, angle);
@@ -142,10 +156,11 @@ export async function startShowcase(section) {
     if (now !== current) {
       current = now;
       names.forEach((b, i) => b.setAttribute('aria-current', String(i === now)));
-      // En el celular la lista no entra entera: se corre hasta el proyecto que se ve
-      const list = names[now].closest('ul');
+      // Acostado, la lista no entra entera: se corre hasta el proyecto que se ve
       list.scrollTo({ left: names[now].offsetLeft - list.clientWidth / 3, behavior: 'smooth' });
       section.dataset.tone = panels[now].dataset.tone || '';
+      // Safari pinta sus barras con este color
+      canvas.parentElement.style.background = getComputedStyle(panels[now]).backgroundColor;
     }
     if (f === 0 && landed !== k) { landed = k; keyDown(0, 1.5); }
     renderer.render(scene, camera);
