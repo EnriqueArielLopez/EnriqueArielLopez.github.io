@@ -17,55 +17,25 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/carga.webp" as="image" type="image/webp" fetchpriority="high">
   <style>
     @font-face { font-family: Poppins; src: url("assets/poppins-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-    #carga { position: fixed; z-index: 90; inset: 0; overflow: hidden; background: #07090c; color: #f3f4f1; font: 500 1rem/1.3 Poppins, sans-serif; cursor: pointer; user-select: none; -webkit-user-select: none; animation: c-fuera .01s 13s forwards; }
-    #carga.is-on { animation: none; }
+    #carga { position: fixed; z-index: 90; inset: 0; overflow: hidden; background: #050609; mix-blend-mode: multiply; pointer-events: none; animation: c-fuera .01s 20s forwards; }
     @keyframes c-fuera { to { visibility: hidden; } }
-    .cargando { background: #07090c; }
-    .c-bg { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; } .c-bg.on { opacity: 1; }
-    .c-bg img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
-    .c-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#07090cb3, #07090c00 26%, #07090c00 74%, #07090c99); }
-    /* Todo sale de una sola imagen: 360 píxeles son 1em, y 1em es una tecla. El origen es el centro de la primera */
-    .c-cam { position: absolute; left: 0; top: 0; font-size: 30vmin; transform-origin: 0 0; will-change: transform; visibility: hidden; }
-    .is-on .c-cam { visibility: visible; }
-    .c-cam div { position: absolute; }
-    .c-board, .c-key, .c-pose { background: url("assets/carga.webp") 0 0 / 6.4em 6.85em no-repeat; }
-    .c-board { left: -.9em; top: -.35em; width: 5.8em; height: 1.85em; }
-    .c-key { left: calc(var(--i) * 1em - .55em); top: -.6em; width: 1.1em; height: 1.3em; background-position: calc(var(--i) * -1.1em) -1.85em; filter: brightness(.2) saturate(.5); transition: filter .22s; }
-    .c-key.on { filter: none; }
-    .c-guy { left: 0; top: 0; }
-    .c-jump { transform: translateY(-6em); }
-    .c-body, .c-idle { left: 0; top: 0; transform-origin: 0 .7em; }
-    .c-pose { left: -.8em; top: -.8em; width: 1.6em; height: 1.85em; opacity: 0; background-position: calc(var(--c) * -1.6em) calc(var(--r) * -1.85em - 3.15em); }
-    .c-guy[data-pose="parado"] .parado, .c-guy[data-pose="salto"] .salto, .c-guy[data-pose="mira"] .mira, .c-guy[data-pose="adentro"] .adentro, .c-guy[data-pose="guino"] .guino, .c-guy[data-pose="letra"] .letra { opacity: 1; }
-    .c-guy[data-pose="letra"] .letra { transition: opacity .15s; }
-    .c-guy[data-pose="parado"] .parpadeo { animation: c-ojos 1.9s infinite; }
-    @keyframes c-ojos { 0%, 88.9%, 96%, 100% { opacity: 0; } 89%, 95.9% { opacity: 1; } }
-    /* Solo mueve y escala: así sigue rebotando aunque la página esté ocupada armando el 3D */
-    .here[data-pose="parado"] .c-idle, .here[data-pose="mira"] .c-idle { animation: c-apuro .34s cubic-bezier(.3,0,.5,1) infinite alternate; }
-    @keyframes c-apuro { from { transform: scale(1.025,.965) rotate(-1.4deg); } to { transform: scale(.985,1.03) rotate(1.4deg); } }
-    .c-shade { left: -.42em; top: -.4em; width: .84em; height: .34em; border-radius: 50%; background: radial-gradient(closest-side, #000c, #0000); opacity: 0; }
-    .c-line { position: absolute; left: clamp(1.25rem, 3.5vw, 3.25rem); top: clamp(1.4rem, 4vh, 2.6rem); margin: 0; font-size: clamp(1.6rem, 3.4vw, 3rem); letter-spacing: -.035em; }
-    .c-hint { position: absolute; left: clamp(1.25rem, 3.5vw, 3.25rem); bottom: clamp(1.4rem, 3vh, 2rem); margin: 0; font-size: .95rem; color: #c3c8d0; }
-    .c-sheet { position: fixed; opacity: .004; left: 0; top: 0; z-index: 91; background: #d4ff1a; pointer-events: none; will-change: transform; }
-  </style>
-  <noscript><style>#carga { display: none; }</style></noscript>
+    /* La película se multiplica con la página: lo oscuro tapa y lo blanco deja ver los textos */
+    .c-shot { position: absolute; left: 50%; top: 50%; width: max(100vw, 177.78vh); height: max(100vh, 56.25vw); translate: -50% -50%; will-change: transform; }
+    .c-shot > *, .c-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+    @media (orientation: portrait) and (max-width: 1100px) { .c-shot { width: max(100vw, 50vh); height: max(100vh, 200vw); } }
+    .armando .c-shot picture { visibility: hidden; }
+    .cargando .stage { opacity: 0; } .cargando .over, .cargando .top { visibility: hidden; } .cargando.armando .over, .cargando.armando .top { visibility: visible; }
+<style>#carga { display: none; }</style></noscript>
   <script type="module" src="js/site.js"></script>
 </head>
 <body>
   <div id="carga">
-    <picture class="c-bg"><source media="(orientation: portrait)" srcset="assets/tunel-celu.webp"><img src="assets/tunel-1920.webp" srcset="assets/tunel-1920.webp 1920w, assets/tunel-3840.webp 3840w" sizes="100vw" alt="" decoding="async"></picture>
-    <div class="c-cam" aria-hidden="true">
-      <div class="c-board"></div>
-      <div class="c-key" style="--i:0"></div><div class="c-key" style="--i:1"></div><div class="c-key" style="--i:2"></div><div class="c-key" style="--i:3"></div>
-      <div class="c-guy" data-pose="salto"><div class="c-shade"></div><div class="c-jump"><div class="c-body"><div class="c-idle">
-        <div class="c-pose parado" style="--c:0;--r:0"></div><div class="c-pose parpadeo" style="--c:1;--r:0"></div><div class="c-pose salto" style="--c:2;--r:0"></div><div class="c-pose mira" style="--c:3;--r:0"></div><div class="c-pose adentro" style="--c:0;--r:1"></div><div class="c-pose guino" style="--c:1;--r:1"></div><div class="c-pose letra" style="--c:2;--r:1"></div>
-      </div></div></div></div>
+    <div class="c-shot">
+      <picture><source media="(orientation: portrait) and (max-width: 1100px)" srcset="assets/golpe-celu.webp"><img src="assets/golpe.webp" alt="" fetchpriority="high"></picture>
+      <video muted playsinline preload="auto" aria-hidden="true"><source media="(orientation: portrait) and (max-width: 1100px)" src="assets/golpe-celu.mp4" type="video/mp4"><source media="(min-width: 1500px)" src="assets/golpe-grande.mp4" type="video/mp4"><source src="assets/golpe.mp4" type="video/mp4"></video>
     </div>
-    <p class="c-line" role="status">Falta una tecla. Ya viene.</p>
-    <p class="c-hint" aria-hidden="true">Tocá para apurarla</p>
   </div>
   <script src="js/carga.js"></script>
   <!-- Los estilos van acá para que la pantalla de carga aparezca sin esperarlos -->
