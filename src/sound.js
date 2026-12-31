@@ -226,5 +226,18 @@ export function keyDown(pan = 0, size = 1) {
 /** La tecla vuelve: más liviana. */
 export const keyUp = (pan = 0) => strike('up', { pan, pitch: place(pan) });
 
+/** Una tecla que vuelve a su lugar mientras la página se arma: bajita. */
+export const land = (pan = 0) => strike('key', { pan, pitch: place(pan) * 1.04, gain: 0.32 });
+
+/** La mano sobre el teclado: un golpe grave y corto, apagado para que no asuste. */
+export function thud() {
+  if (!on || !ctx || ctx.state !== 'running') return;
+  const at = ctx.currentTime; const low = ctx.createOscillator(); const g = ctx.createGain();
+  low.frequency.setValueAtTime(118, at); low.frequency.exponentialRampToValueAtTime(52, at + 0.16);
+  g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(0.34, at + 0.006); g.gain.exponentialRampToValueAtTime(0.001, at + 0.3);
+  low.connect(g).connect(out); low.start(at); low.stop(at + 0.32);
+  strike('piece', { pitch: 0.62, gain: 0.55 }); strike('space', { pitch: 0.8, gain: 0.45 });
+}
+
 /** Toque suave para botones y listas. */
 export const tick = () => strike('up', { pitch: 0.9 });
