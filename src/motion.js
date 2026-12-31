@@ -23,6 +23,17 @@ export function setupMotionButton(button) {
   publish();
 }
 
+// Compila sin frenar la página, dibuja una vez y espera a que la placa de video termine de verdad
+export async function warm(renderer, scene, camera) {
+  await renderer.compileAsync(scene, camera);
+  renderer.render(scene, camera);
+  const gl = renderer.getContext();
+  const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+  gl.flush();
+  const limit = performance.now() + 4000;
+  while (gl.clientWaitSync(fence, 0, 0) === gl.TIMEOUT_EXPIRED && performance.now() < limit) await new Promise((r) => setTimeout(r, 30));
+}
+
 // Encuadra un objeto en el lugar libre de la pantalla: lo acerca hasta que entra y lo centra.
 // `place(dist)` ubica la cámara; `points` son las esquinas del objeto en el mundo.
 export function fit(camera, points, w, h, top, bottom, place, start) {

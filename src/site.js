@@ -5,6 +5,9 @@ import { startAi } from './ia.js';
 import { soundOn, setSound, onSoundChange, wake, tick } from './sound.js';
 
 const $ = (selector) => document.querySelector(selector);
+// Le avisa a la pantalla de carga (js/carga.js) qué ya está listo
+const ready = (what) => dispatchEvent(new CustomEvent('carga', { detail: what }));
+ready('codigo');
 const phone = matchMedia('(max-width: 1100px) and (orientation: portrait)');
 
 setupMotionButton($('#motion'));
@@ -33,13 +36,16 @@ function type(key) {
   else return;
   written.textContent = text || 'Escribí algo, el teclado suena.';
 }
-Promise.race([document.fonts.load('500 60px Poppins', 'A'), new Promise((r) => setTimeout(r, 2500))]).catch(() => {}).then(() => {
+// El 3D espera a que la pantalla de carga ya esté en movimiento
+const go = window.cargaEmpezo || Promise.resolve();
+Promise.race([document.fonts.load('500 60px Poppins', 'A'), new Promise((r) => setTimeout(r, 2500))]).catch(() => {}).then(() => go).then(async () => {
   const section = $('.desk');
   // Sin WebGL la página se lee igual
-  try { startKeyboard({ section, canvas: section.querySelector('canvas'), onType: type }); } catch (error) { console.warn('Sin 3D:', error.message); section.classList.add('no-3d'); }
+  try { await startKeyboard({ section, canvas: section.querySelector('canvas'), onType: type }); } catch (error) { console.warn('Sin 3D:', error.message); section.classList.add('no-3d'); }
+  ready('teclado');
 });
 
-startShowcase($('.show')).catch((error) => { console.warn('Sin 3D:', error.message); $('.show').classList.remove('is-live'); });
+go.then(() => startShowcase($('.show'))).catch((error) => { console.warn('Sin 3D:', error.message); $('.show').classList.remove('is-live'); }).then(() => ready('proyectos'));
 
 startAi($('#ia'));
 

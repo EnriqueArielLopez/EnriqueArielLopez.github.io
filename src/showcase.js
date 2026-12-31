@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { fit, motionOff, onMotionChange } from './motion.js';
+import { fit, motionOff, onMotionChange, warm } from './motion.js';
 import { keyDown, wind } from './sound.js';
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -57,6 +57,7 @@ export async function startShowcase(section) {
   // El alto de la sección se fija antes de cargar nada, para que la página no salte
   section.style.setProperty('--n', panels.length);
   section.classList.toggle('is-live', !motionOff());
+  renderer.debug.checkShaderErrors = false;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.VSMShadowMap;
@@ -195,5 +196,6 @@ export async function startShowcase(section) {
   document.addEventListener('visibilitychange', ask);
   onMotionChange(mode);
   mode();
-  panels.forEach((p, i) => load(p, i).catch(() => console.warn('No cargó la imagen de', p.querySelector('h3').textContent)));
+  await warm(renderer, scene, camera);
+  await Promise.all(panels.map((p, i) => load(p, i).catch(() => console.warn('No cargó la imagen de', p.querySelector('h3').textContent))));
 }

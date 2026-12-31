@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { fit, motionOff, onMotionChange } from './motion.js';
+import { fit, motionOff, onMotionChange, warm } from './motion.js';
 import { keyDown, keyUp, piece, slide } from './sound.js';
 
 // Cuánto tiene que abrirse el teclado para que suene cada capa
@@ -78,9 +78,11 @@ function board() {
   return t;
 }
 
-export function startKeyboard({ section, canvas, onType }) {
+export async function startKeyboard({ section, canvas, onType }) {
   const steps = [...section.querySelectorAll('.layer')];
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+  // Revisar los shaders frena la página; los errores se siguen viendo en la consola del navegador
+  renderer.debug.checkShaderErrors = false;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
@@ -166,6 +168,7 @@ export function startKeyboard({ section, canvas, onType }) {
   let shown = 0;
   let id = 0;
   let near = true;
+  let built = false;
   let before = 0;
   let wasOpen = false;
   let gap = null;
@@ -255,7 +258,7 @@ export function startKeyboard({ section, canvas, onType }) {
     draw(shown, dt);
     if (busy) id = requestAnimationFrame(tick); else before = 0;
   }
-  const ask = () => { if (!id && near) id = requestAnimationFrame(tick); };
+  const ask = () => { if (!id && near && built) id = requestAnimationFrame(tick); };
 
   const press = (k, quiet) => { if (k.down) return; k.down = 1; if (!quiet) keyDown(k.x / 9, k.w > 2 ? 1.35 : 1); ask(); };
   const release = (k, quiet) => { if (!k.down) return; k.down = 0; if (!quiet) keyUp(k.x / 9); ask(); };
@@ -300,13 +303,17 @@ export function startKeyboard({ section, canvas, onType }) {
   onMotionChange(ask);
   resize();
   shown = goal();
+  await warm(renderer, scene, camera);
+  built = true;
+  shown = goal();
+  draw(shown, 0);
 
   // Al entrar, alguien escribe el nombre
-  if (!motionOff() && shown < 0.05)
+  (window.cargaLista || Promise.resolve()).then(() => { if (!motionOff() && shown < 0.05)
     [...'ARIEL', 'Enter'].forEach((c, i) => {
       const k = byCode.get(c.length > 1 ? c : `Key${c}`);
-      setTimeout(() => press(k), 900 + i * 190);
-      setTimeout(() => release(k), 1010 + i * 190);
-    });
+      setTimeout(() => press(k), 350 + i * 190);
+      setTimeout(() => release(k), 460 + i * 190);
+    }); });
   ask();
 }
